@@ -14,6 +14,17 @@ body {
     color: #333;
 }
 
+/* Flash messages */
+.flash {
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-right: 10px;
+    font-weight: 600;
+}
+.flash.success { background: #e6ffed; color: #2d7a3e; border: 1px solid #bde6c3; }
+.flash.error { background: #ffecec; color: #a22b2b; border: 1px solid #f2c2c2; }
+.flash.info { background: #eef6ff; color: #234e7a; border: 1px solid #cfe6ff; }
+
 header {
     display: flex;
     justify-content: space-between;
@@ -82,15 +93,20 @@ header nav a {
 .modal {
     position: fixed;
     inset: 0;
-    display: none;
+    display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0,0,0,0.4);
+    background: rgba(0,0,0,0.0);
     z-index: 1000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 220ms ease, background-color 220ms ease;
 }
 
 .modal[aria-hidden="false"] {
-    display: flex;
+    background: rgba(0,0,0,0.4);
+    pointer-events: auto;
+    opacity: 1;
 }
 
 .modal-content {
@@ -101,6 +117,14 @@ header nav a {
     max-width: 420px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.2);
     position: relative;
+    transform: translateY(12px) scale(0.98);
+    transition: transform 220ms ease, opacity 220ms ease;
+    opacity: 0;
+}
+
+.modal[aria-hidden="false"] .modal-content {
+    transform: translateY(0) scale(1);
+    opacity: 1;
 }
 
 .modal .close {
